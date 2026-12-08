@@ -81,8 +81,14 @@ const exportRoles = async apiConfig => {
         winston.info(`Exporting Role: ${role.name} (${role.id})`);
 
         //Update owner to alias for lookup when migrating
-        const owner = await getIdentityById(apiConfig, role.owner.id);
-        role.owner.name = owner.alias;
+        //fix for roles with no owner
+        //const owner = await getIdentityById(apiConfig, role.owner.id);
+        if (role.owner?.id) {
+            const owner = await getIdentityById(apiConfig, role.owner.id);
+            role.owner.name = owner?.alias || role.owner.name;
+        } else {
+            winston.warn(`Role '${role.name}' (${role.id}) has no owner assigned.`);
+        }
 
         // replace ids in membership
         // type ACCOUNT replace sourceId with source name

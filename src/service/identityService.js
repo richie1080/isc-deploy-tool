@@ -79,7 +79,7 @@ const getGovGroupById = async (apiConfig, govGroupId) => {
 
     const govGroupApi = new GovernanceGroupsApi(apiConfig);
     const govGroupResponse = await govGroupApi
-        .getWorkgroup({
+        .getWorkgroupV1({
             id: govGroupId,
         })
         .catch(error => {
