@@ -1,7 +1,7 @@
 export default {
-    "SOURCE/Active Directory/Active Directory.json": {
-        "$.owner.name": "%%AD_OWNER_ALIAS%%",
-        "$.connectorAttributes.IQServicePort": "%%AD_IQSERVICE_PORT%%",
-        "$.connectorAttributes[group.searchDNs][0].searchDN": "%%AD_BASE_DN%%",
+    "SOURCE/Entra ID Dev Regular Accounts/Entra ID Dev Regular Accounts.json": {
+        "$.owner.name": "%%ENTRA_ID_OWNER_ALIAS%%",
+        "$.connectorAttributes.clientID": "%%ENTRA_ID_CLIENT%%",
+        "$.connectorAttributes.userFilters": "%%ENTRA_ID_REGULAR_USER_FILTER%%",
     },
 };
